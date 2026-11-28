@@ -133,7 +133,7 @@ MIT — see [LICENSE](LICENSE).
 
 ## Author
 
-**Abdelfatah Abdelhamid (DEBO)**
+**Abdelfattah Abdelhamed (DEBO)**
 
 Programming & Development
 
