@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>4T-LINK | Free URL risk analyzer: check suspicious links and phishing signs</title>
+<meta name="description" content="A free tool that runs in your browser to analyze links and find phishing signs, brand impersonation and deceptive domains. It never visits the link and sends no data.">
+<meta name="keywords" content="url checker, link analyzer, phishing detection, suspicious links, link safety, url scanner">
+<meta name="author" content="Abdelfattah Abdelhamed">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0a0e17">
+<link rel="canonical" href="https://devabdelfatah.github.io/4T-LINK/en/">
+<link rel="alternate" hreflang="ar" href="https://devabdelfatah.github.io/4T-LINK/">
+<link rel="alternate" hreflang="en" href="https://devabdelfatah.github.io/4T-LINK/en/">
+<link rel="alternate" hreflang="x-default" href="https://devabdelfatah.github.io/4T-LINK/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="4T-LINK">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_AR">
+<meta property="og:title" content="4T-LINK | URL risk analyzer">
+<meta property="og:description" content="Understand a link before you open it. Local analysis in your browser with full privacy.">
+<meta property="og:url" content="https://devabdelfatah.github.io/4T-LINK/en/">
+<meta property="og:image" content="https://devabdelfatah.github.io/4T-LINK/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="4T-LINK URL risk analyzer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="4T-LINK | URL risk analyzer">
+<meta name="twitter:description" content="Understand a link before you open it. Local analysis in your browser with full privacy.">
+<meta name="twitter:image" content="https://devabdelfatah.github.io/4T-LINK/og.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "4T-LINK", "url": "https://devabdelfatah.github.io/4T-LINK/en/", "applicationCategory": "SecurityApplication", "operatingSystem": "Any", "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "A free tool that analyzes links locally in the browser and detects phishing signs and brand impersonation.", "image": "https://devabdelfatah.github.io/4T-LINK/og.png", "author": {"@type": "Person", "name": "Abdelfattah Abdelhamed", "url": "https://github.com/DevAbdelfatah"}}, {"@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "Is the link sent to a server?", "acceptedAnswer": {"@type": "Answer", "text": "No. The analysis runs entirely in your browser. The code does not contact any server or threat database."}}, {"@type": "Question", "name": "Does the result confirm a link is safe?", "acceptedAnswer": {"@type": "Answer", "text": "No. The score is guidance based on fixed structural rules and can be a false positive or negative. Always verify where the link came from."}}, {"@type": "Question", "name": "Why is a legitimate link marked suspicious?", "acceptedAnswer": {"@type": "Answer", "text": "Some legitimate sites use IP addresses, custom ports or words like login, which show up as indicators without being a real risk."}}, {"@type": "Question", "name": "Is the tool free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, completely free, with no sign-up and no ads."}}]}]}</script>
+<script>try{var l=localStorage.getItem('4t-lang');if(l&&l!=='en')location.replace('../'+('en'==='ar'?'en/':''))}catch(x){}</script>
+<style>
+:root{--bg:#0a0e17;--panel:#111826;--panel2:#0c111c;--line:rgba(255,255,255,.09);--text:#eef2ff;--muted:#9aa8c2;--accent:#70f0c0;--accent2:#6cc8ff;--red:#ff707d;--amber:#f5c46c;--shadow:0 20px 60px rgba(0,0,0,.25);color-scheme:dark}
+:root[data-theme=light]{--bg:#f3f6fb;--panel:#fff;--panel2:#f3f6fb;--line:rgba(10,20,40,.12);--text:#101828;--muted:#566178;--accent:#0a9b6e;--accent2:#1b74d8;--red:#d6303f;--amber:#b7791f;--shadow:0 20px 50px rgba(20,40,80,.1);color-scheme:light}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:'Cairo',system-ui,'Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--text);line-height:1.9;min-height:100vh;overflow-x:hidden;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+button,input,textarea{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+.narrow{max-width:860px;margin:0 auto}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:900;font-size:1.3rem}
+.logo i{width:42px;height:42px;border-radius:14px;background:linear-gradient(140deg,#8affd2,#4ea8ff);display:grid;place-items:center;font-style:normal;color:#07131b}.ic{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}.logo .ic{width:24px;height:24px}.icon-btn{display:inline-grid;place-items:center}.btn-lang{width:auto;padding:0 14px;font-weight:700;font-size:.85rem;display:inline-flex;align-items:center;gap:6px;line-height:1}.feat .ic{width:30px;height:30px;color:var(--accent);margin-bottom:12px;display:block}.skip{position:absolute;inset-inline-start:-999px;top:8px;background:var(--accent);color:#07131b;padding:8px 14px;border-radius:8px;z-index:99}.skip:focus{inset-inline-start:8px}
+.logo b{color:var(--accent)}
+nav{display:flex;align-items:center;gap:22px;font-size:.92rem;color:var(--muted)}
+nav a:hover{color:var(--text)}
+.icon-btn{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--panel);cursor:pointer}
+.hero{text-align:center;padding:72px 0 40px}
+.pill{display:inline-block;padding:6px 16px;border:1px solid var(--line);border-radius:99px;font-size:.82rem;color:var(--accent);margin-bottom:24px}
+h1{font-size:clamp(1.9rem,5.5vw,3.6rem);font-weight:900;line-height:1.5;letter-spacing:-.01em}
+h1 span{background:linear-gradient(270deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);max-width:640px;margin:22px auto 0;font-size:1.02rem;line-height:2.1}
+.stats{display:flex;justify-content:center;flex-wrap:wrap;gap:14px 36px;margin-top:30px;color:var(--muted);font-size:.9rem}
+.stats strong{color:var(--text);font-size:1.15rem;margin-inline-end:6px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,4vw,34px);box-shadow:var(--shadow)}
+.tabs{display:inline-flex;gap:4px;padding:4px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;margin-bottom:22px}
+.tab{border:0;background:none;padding:8px 20px;border-radius:10px;cursor:pointer;color:var(--muted);font-weight:600}
+.tab[aria-selected=true]{background:var(--accent);color:#07131b}
+label.t{display:block;font-weight:600;margin-bottom:10px}
+.field{display:flex;gap:10px;flex-wrap:wrap;padding:8px;border:1px solid var(--line);border-radius:18px;background:var(--panel2);transition:.2s}
+.field:focus-within{border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 12%,transparent)}
+.field input,.field textarea{flex:1;min-width:0;background:none;border:0;outline:0;padding:12px;direction:ltr;text-align:left}
+.field textarea{min-height:130px;resize:vertical;width:100%}
+.btn{border:0;cursor:pointer;border-radius:13px;padding:12px 26px;font-weight:800;background:linear-gradient(110deg,#87ffd2,#6cc8ff);color:#07131b;transition:.2s}
+.btn:hover{filter:brightness(1.07)}
+.btn:disabled{opacity:.55;cursor:wait}
+.ghost{background:var(--panel2);color:var(--text);border:1px solid var(--line);font-weight:600}
+.ghost:hover{border-color:var(--accent);filter:none}
+.hint{font-size:.84rem;color:var(--muted);margin-top:14px}
+.err{color:var(--red);font-size:.92rem;margin-top:12px}
+.samples{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;align-items:center}
+.samples small{color:var(--muted)}
+.chip{border:1px solid var(--line);background:var(--panel2);border-radius:10px;padding:5px 14px;font-size:.84rem;cursor:pointer;color:var(--muted)}
+.chip:hover{color:var(--accent);border-color:var(--accent)}
+.hidden{display:none!important}
+.res{margin-top:24px}
+.head{display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.ring{--s:0deg;--c:var(--accent);width:92px;height:92px;border-radius:50%;background:conic-gradient(var(--c) var(--s),var(--line) var(--s));display:grid;place-items:center;flex-shrink:0}
+.ring div{width:74px;height:74px;border-radius:50%;background:var(--panel);display:grid;place-items:center;text-align:center;line-height:1.2;font-size:.7rem;color:var(--muted)}
+.ring b{display:block;font-size:1.5rem;color:var(--text)}
+.head h2{font-size:1.4rem}
+.head p{color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}
+h3{font-size:1rem;margin-bottom:14px}
+.find{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.find:last-child{border:0}
+.dot{width:10px;height:10px;border-radius:50%;margin-top:11px;flex-shrink:0}
+.danger .dot{background:var(--red)}.warning .dot{background:var(--amber)}.info .dot{background:var(--accent2)}
+.find b{display:block}
+.find span{color:var(--muted);font-size:.88rem;line-height:1.9}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:.88rem}
+dt{color:var(--muted)}
+dd{direction:ltr;text-align:left;word-break:break-all;font-family:ui-monospace,Consolas,monospace;font-size:.82rem;align-self:center}
+.note{margin-top:24px;padding:16px 18px;border-radius:14px;background:color-mix(in srgb,var(--amber) 10%,transparent);border:1px solid color-mix(in srgb,var(--amber) 25%,transparent);color:var(--muted);font-size:.86rem}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{padding:12px 10px;text-align:start;border-bottom:1px solid var(--line)}
+td.u{direction:ltr;text-align:left;word-break:break-all;font-family:ui-monospace,Consolas,monospace;font-size:.8rem}
+.badge{display:inline-block;padding:2px 12px;border-radius:99px;font-size:.78rem;font-weight:700}
+.b-high{background:color-mix(in srgb,var(--red) 18%,transparent);color:var(--red)}
+.b-mid{background:color-mix(in srgb,var(--amber) 18%,transparent);color:var(--amber)}
+.b-low{background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent)}
+section.s{padding:64px 0 0}
+.title{text-align:center;margin-bottom:34px}
+.title h2{font-size:clamp(1.5rem,3.5vw,2.2rem);font-weight:900}
+.title p{color:var(--muted)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.feat{padding:26px;border:1px solid var(--line);border-radius:20px;background:var(--panel)}
+
+.feat p{color:var(--muted);font-size:.9rem;line-height:2}
+details{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:4px 20px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:700;padding:14px 0}
+details p{color:var(--muted);padding-bottom:16px;font-size:.92rem}
+.hist li{list-style:none;display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer;align-items:center}
+.hist li span:first-child{direction:ltr;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.84rem;font-family:ui-monospace,Consolas,monospace;color:var(--muted)}
+.hist{padding:0}
+footer{margin-top:80px;border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-size:.9rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+footer strong{color:var(--text)}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--panel);border:1px solid var(--line);padding:12px 22px;border-radius:12px;box-shadow:var(--shadow);z-index:50;font-size:.9rem}
+.sp{width:16px;height:16px;border:2px solid #07131b55;border-top-color:#07131b;border-radius:50%;display:inline-block;vertical-align:middle;margin-inline-start:8px;animation:r .7s linear infinite}
+@keyframes r{to{transform:rotate(360deg)}}
+@media(max-width:760px){nav a{display:none}.grid2{grid-template-columns:1fr}.hero{padding-top:48px}.btn{width:100%}th:nth-child(3),td:nth-child(3){display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{header,footer,.samples,form,.actions,section.s{display:none}body{background:#fff;color:#000}}
+
+.icon-btn.btn-lang{width:auto;padding:0 14px}
+.field input,.field textarea{direction:ltr;text-align:left}
+[dir=ltr] h1 span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav{flex-wrap:nowrap}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+<symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 010 18z" fill="currentColor"/></symbol>
+<symbol id="i-lang" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.01"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+<symbol id="i-redir" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></symbol>
+</defs></svg>
+<a class="skip" href="#scan">Skip to content</a>
+<header><div class="wrap bar">
+  <a href="https://devabdelfatah.github.io/4T-LINK/en/" class="logo" aria-label="4T-LINK"><i><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></i><span>4T-LINK<b>.</b></span></a>
+  <nav aria-label="Navigation"><a href="#scan">Scan</a><a href="#history">History</a><a href="#features">Features</a><a href="#faq">FAQ</a>
+  <button class="icon-btn btn-lang" id="langBtn" type="button" lang="ar" aria-label="التبديل إلى العربية"><svg class="ic" aria-hidden="true"><use href="#i-lang"/></svg><span>العربية</span></button>
+  <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle dark and light mode" title="Toggle dark and light mode"><svg class="ic" aria-hidden="true"><use href="#i-theme"/></svg></button></nav>
+</div></header>
+
+<main class="wrap">
+<section class="hero">
+  <span class="pill">Free tool · Local analysis · No sign-up</span>
+  <h1>Before you open the link,<br><span>understand its risk.</span></h1>
+  <p class="lead">Analyze any link and spot phishing signs, brand impersonation and deceptive domains in seconds. Your link never leaves your browser.</p>
+  <div class="stats"><span><strong dir="ltr">25+</strong>detection rules</span><span><strong>20</strong>links per bulk scan</span><span><strong>0</strong>bytes sent</span></div>
+</section>
+
+<section id="scan" class="narrow" aria-label="Scan">
+  <div class="card">
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="tabOne" aria-selected="true" type="button">Single link</button>
+      <button class="tab" role="tab" id="tabBulk" aria-selected="false" type="button">Bulk scan</button>
+    </div>
+    <form id="form" novalidate>
+      <div id="paneOne">
+        <label class="t" for="url">Link address</label>
+        <div class="field">
+          <input id="url" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="2048" placeholder="https://example.com">
+          <button type="button" class="btn ghost" id="pasteBtn">Paste</button>
+        </div>
+      </div>
+      <div id="paneBulk" class="hidden">
+        <label class="t" for="bulk">Put each link on its own line (up to 20)</label>
+        <div class="field"><textarea id="bulk" spellcheck="false" placeholder="https://example.com&#10;http://192.0.2.1/login"></textarea></div>
+      </div>
+      <p class="hint">The tool does not visit the link or follow redirects. Do not open suspicious links.</p>
+      <p class="err hidden" id="err" role="alert"></p>
+      <div class="actions"><button class="btn" id="go" type="submit">Analyze now</button></div>
+    </form>
+    <div class="samples"><small>Try:</small>
+      <button class="chip" type="button" data-s="https://example.com">Normal example</button>
+      <button class="chip" type="button" data-s="http://secure-login.paypa1-verify.example.net/account/verify?redirect=http://example.org">Suspicious signs</button>
+      <button class="chip" type="button" data-s="http://192.0.2.1:8080/login">IP address</button>
+      <button class="chip" type="button" data-s="https://bit.ly/abc123">Shortened link</button>
+    </div>
+  </div>
+
+  <div class="card res hidden" id="res" aria-live="polite">
+    <div class="head">
+      <div><p class="hint" style="margin:0">Local analysis result</p><h2 id="rt"></h2><p id="rs"></p></div>
+      <div class="ring" id="ring"><div><span><b id="sc">0</b>of 100</span></div></div>
+    </div>
+    <div class="grid2">
+      <div><h3>Indicators found <small id="cnt" style="color:var(--muted)"></small></h3><div id="finds"></div></div>
+      <div><h3>Link breakdown</h3><dl id="parts"></dl><h3 style="margin-top:22px" id="qh">Parameters</h3><dl id="qs"></dl></div>
+    </div>
+    <p class="note" id="disc"></p>
+    <div class="actions">
+      <button class="btn ghost" type="button" id="cpBtn">Copy report</button>
+      <button class="btn ghost" type="button" id="txtBtn">Download TXT</button>
+      <button class="btn ghost" type="button" id="jsonBtn">Download JSON</button>
+      <button class="btn ghost" type="button" id="newBtn">Another link</button>
+    </div>
+  </div>
+
+  <div class="card res hidden" id="bres" style="overflow-x:auto">
+    <h3>Bulk scan results <small id="bcnt" style="color:var(--muted)"></small></h3>
+    <table><thead><tr><th>Category</th><th>Score</th><th>Indicators</th><th>Link</th></tr></thead><tbody id="btb"></tbody></table>
+    <div class="actions"><button class="btn ghost" type="button" id="csvBtn">Download CSV</button></div>
+  </div>
+</section>
+
+<section class="s narrow" id="history">
+  <div class="title"><h2>Scan history</h2><p>Stored in your browser only. You can clear it at any time.</p></div>
+  <div class="card">
+    <ul class="hist" id="hist"></ul>
+    <p class="hint hidden" id="noHist" style="margin:0">No scans yet.</p>
+    <div class="actions"><button class="btn ghost" type="button" id="clrHist">Clear history</button></div>
+  </div>
+</section>
+
+<section class="s" id="features">
+  <div class="title"><h2>What does the tool check?</h2><p>Clear indicators instead of unverified security claims.</p></div>
+  <div class="cols"><article class="feat"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg><h3>Phishing signals</h3><p>Login, verification, password, urgency and prize words in the path and parameters.</p></article><article class="feat"><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg><h3>Brand impersonation</h3><p>Detects deliberate misspellings such as paypa1, digit-for-letter swaps, and brand names inside subdomains.</p></article><article class="feat"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><h3>Domain analysis</h3><p>IP addresses, Punycode domains, commonly abused extensions, unusual ports and link shorteners.</p></article><article class="feat"><svg class="ic" aria-hidden="true"><use href="#i-redir"/></svg><h3>Redirects</h3><p>Spots embedded redirect parameters, links inside links and executables with a double extension.</p></article><article class="feat"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg><h3>Bulk scan</h3><p>Analyze up to 20 links at once and export the results as CSV.</p></article><article class="feat"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><h3>Full privacy</h3><p>Everything runs in your browser with no server, tracking or accounts.</p></article></div>
+</section>
+
+<section class="s narrow" id="faq">
+  <div class="title"><h2>Frequently asked questions</h2></div>
+  <details><summary>Is the link sent to a server?</summary><p>No. The analysis runs entirely in your browser. The code does not contact any server or threat database.</p></details><details><summary>Does the result confirm a link is safe?</summary><p>No. The score is guidance based on fixed structural rules and can be a false positive or negative. Always verify where the link came from.</p></details><details><summary>Why is a legitimate link marked suspicious?</summary><p>Some legitimate sites use IP addresses, custom ports or words like login, which show up as indicators without being a real risk.</p></details><details><summary>Is the tool free?</summary><p>Yes, completely free, with no sign-up and no ads.</p></details>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <div><strong>4T-LINK.</strong><br>Link analysis starts with awareness.</div>
+  <div>Built by <strong>Abdelfattah Abdelhamed</strong> · <a href="https://github.com/DevAbdelfatah/4T-LINK" rel="noopener"><u>Source code</u></a><br>&copy; <span id="yr"></span> 4T-LINK. Open source under the MIT license.</div>
+</div></footer>
+<div id="toast" class="hidden" role="status"></div>
+<script>'use strict';
+const $=s=>document.querySelector(s);
+const DICT={"f.assumed.t": "https:// was added automatically", "f.assumed.d": "The input had no protocol, so the tool assumed https://.", "f.http.t": "Connection uses HTTP", "f.http.d": "The connection is not encrypted. This does not prove the site is harmful, but it weakens connection protection.", "f.ip.t": "Direct IP address", "f.ip.d": "The link points to an IP address instead of a domain name. Some legitimate sites do this too.", "f.puny.t": "Internationalized domain (Punycode)", "f.puny.d": "Visually similar characters may appear. Verify the domain identity. This alone does not mean phishing.", "f.userinfo.t": "Embedded credentials or @ sign", "f.userinfo.d": "Can be used to mislead how the real domain is read. Check the actual host name.", "f.hyphens.t": "Many hyphens in the domain", "f.hyphens.d": "Common in deceptive domains, but not conclusive.", "f.subs.t": "Many subdomain levels", "f.subs.d": "Many levels make the real domain harder to read.", "f.longhost.t": "Long domain name", "f.longhost.d": "Longer than usual. Worth checking where it came from.", "f.longlabel.t": "Long segment inside the domain", "f.longlabel.d": "One part of the domain contains an unusually large number of characters.", "f.short.t": "Link shortener", "f.short.d": "The final destination is unknown because the tool does not follow redirects.", "f.badtld.t": "Domain extension often abused", "f.badtld.d": "The .{0} extension appears often in scam campaigns. That does not mean every site using it is harmful.", "f.port.t": "Unusual port", "f.port.d": "The link sets a port that is unusual for web browsing ({0}).", "f.longurl.t": "Very long link", "f.longurl.d": "The length makes the path and parameters hard to review.", "f.brandleet.t": "Possible brand impersonation", "f.brandleet.d": "The domain \"{0}\" resembles \"{1}\" with letters swapped for digits or misspelled.", "f.brandtypo.t": "Possible look-alike of a brand name", "f.brandtypo.d": "The domain \"{0}\" is very close to \"{1}\". Check the spelling.", "f.brandin.t": "Brand name inside the domain", "f.brandin.d": "The domain \"{0}\" contains \"{1}\". That does not prove the brand owns it.", "f.brandsub.t": "Brand name in a subdomain", "f.brandsub.d": "Seeing \"{0}\" in a subdomain does not prove the site belongs to it. Check the main domain.", "f.digits.t": "Many digits in the domain name", "f.digits.d": "May indicate an automatically generated domain.", "f.t_login.t": "Login-related words", "f.t_login.d": "Login words appear in the link address.", "f.t_verify.t": "Verification-related words", "f.t_verify.d": "The address contains words asking you to verify or confirm.", "f.t_cred.t": "Credential-related words", "f.t_cred.d": "The address contains terms tied to passwords or one-time codes.", "f.t_money.t": "Sensitive financial terms", "f.t_money.d": "May relate to wallets or financial keys.", "f.t_urgent.t": "Urgency or threat language", "f.t_urgent.d": "Words that can be used to pressure the user.", "f.t_prize.t": "Prize or gift promises", "f.t_prize.d": "Promotional words common in scams.", "f.t_bill.t": "Billing and payment words", "f.t_bill.d": "Words used in financial scam messages.", "f.dblext.t": "Double file extension", "f.dblext.d": "The file looks like a document but ends with an executable extension. Do not download it.", "f.exe.t": "Executable file download", "f.exe.d": "The path ends with a runnable file. Download only from trusted sources.", "f.redir.t": "Embedded redirect", "f.redir.d": "The link contains another address in its parameters, which can hide the destination.", "f.urlinurl.t": "Link inside a link", "f.urlinurl.d": "Another http address appears inside the path or query.", "f.b64.t": "Long encoded value", "f.b64.d": "A long parameter that may be Base64 or a tracking token.", "f.enc.t": "Encoded characters", "f.enc.d": "The path or query uses URL encoding, which is common.", "f.none.t": "No clear indicators found", "f.none.d": "The analysis found no specific patterns. This does not mean the site is safe.", "cat.high.t": "High risk indicators", "cat.high.s": "Several indicators call for caution. Do not open the link before verifying it independently.", "cat.mid.t": "Worth reviewing", "cat.mid.s": "Suspicious indicators were found. Check the source of the link and the domain name.", "cat.low.t": "Few indicators found", "cat.low.s": "Not many indicators appeared, but the link is not confirmed safe.", "p.proto": "Protocol", "p.host": "Host", "p.port": "Port", "p.path": "Path", "p.query": "Query", "p.hash": "Fragment", "p.default": "default", "e.empty": "Enter a link first.", "e.long": "The link is longer than the allowed limit.", "e.ctrl": "The link contains control characters, which are not allowed.", "e.space": "The link contains spaces.", "e.proto": "This protocol is dangerous and not supported. Do not open this kind of link.", "e.full": "Enter the full link, including https:// or http://", "e.bad": "The link format is not valid.", "e.host": "The domain name is not valid.", "e.host2": "The domain name is invalid or incomplete.", "e.none": "Add at least one link.", "e.max": "The limit is 20 links at a time.", "e.fail": "An error occurred during analysis.", "m.copied": "Copied.", "m.copyfail": "Could not copy.", "m.pasted": "Pasted. Review the link before analyzing.", "m.pastefail": "Clipboard access failed. Paste manually.", "m.cleared": "History cleared.", "m.analyzing": "Analyzing", "m.go": "Analyze now", "m.rescan": "Analyze again", "m.invalid": "Invalid", "m.disc": "The score is an estimate from fixed local rules, not a statistical probability. No threat databases were checked and the link was not opened. The result can be a false positive or a false negative.", "m.more": "...", "r.title": "4T-LINK - local analysis report", "r.date": "Date", "r.url": "URL", "r.host": "Domain", "r.score": "Risk score", "r.cat": "Category", "r.finds": "Indicators", "r.warn": "Note: local structural analysis only, not a threat database lookup.", "r.by": "Built by Abdelfattah Abdelhamed", "csv.head": "url,score,category,indicators"};const CFG={"lang": "en", "other": "../"};
+const T=(k,...a)=>(DICT[k]||k).replace(/\{(\d+)\}/g,(m,i)=>a[i]??'');
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+$('#yr').textContent=new Date().getFullYear();
+const root=document.documentElement;
+root.dataset.theme=store.get('4t-theme',matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');
+$('#themeBtn').onclick=()=>{const t=root.dataset.theme==='dark'?'light':'dark';root.dataset.theme=t;store.set('4t-theme',t)};
+$('#langBtn').onclick=()=>{try{localStorage.setItem('4t-lang',CFG.lang==='ar'?'en':'ar')}catch{}location.href=CFG.other||'./'};
+try{localStorage.setItem('4t-lang',CFG.lang)}catch{}
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.remove('hidden');clearTimeout(tt);tt=setTimeout(()=>t.classList.add('hidden'),2400)}
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function lev(a,b){const m=[...Array(a.length+1)].map((_,i)=>[i]);for(let j=1;j<=b.length;j++)m[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)m[i][j]=Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return m[a.length][b.length]}
+function download(name,text,type){const a=el('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+text],{type:type+';charset=utf-8'}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+async function copy(text){try{await navigator.clipboard.writeText(text);toast(T('m.copied'))}catch{const t=el('textarea');t.value=text;document.body.appendChild(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch{}t.remove();toast(ok?T('m.copied'):T('m.copyfail'))}}
+
+/* Parsing (never fetches or navigates) */
+function isIP(h){return /^\d{1,3}(\.\d{1,3}){3}$/.test(h)||(h.startsWith('[')&&h.endsWith(']'))}
+function parseInput(raw){
+  let v=raw.trim(),assumed=false;
+  if(!v)throw Error(T('e.empty'));
+  if(v.length>2048)throw Error(T('e.long'));
+  if(/[\u0000-\u001F\u007F-\u009F]/.test(v))throw Error(T('e.ctrl'));
+  if(/\s/.test(v))throw Error(T('e.space'));
+  if(/^(javascript|data|vbscript|file|blob):/i.test(v))throw Error(T('e.proto'));
+  if(!/^https?:\/\//i.test(v)){
+    if(/^[^\/?#:@]+\.[^\/?#:@]{2,}([\/?#:].*)?$/.test(v)){v='https://'+v;assumed=true}
+    else throw Error(T('e.full'));
+  }
+  let url;try{url=new URL(v)}catch{throw Error(T('e.bad'))}
+  const host=url.hostname.toLowerCase().replace(/\.$/,'');
+  if(!host||host.length>253)throw Error(T('e.host'));
+  if(!isIP(host)&&!(host.includes('.')&&host.split('.').every(l=>/^[a-z0-9_]([a-z0-9_-]{0,61}[a-z0-9_])?$/i.test(l))))throw Error(T('e.host2'));
+  return{url,host,original:v,assumed};
+}
+
+/* Detection data */
+const SHORT=new Set(['bit.ly','t.co','tinyurl.com','is.gd','cutt.ly','shorturl.at','rebrand.ly','rb.gy','ow.ly','buff.ly','lnkd.in','s.id','tiny.cc','goo.gl','t.ly']);
+const BADTLD=new Set(['zip','mov','tk','ml','ga','cf','gq','xyz','top','click','work','support','country','kim','loan','icu','buzz','cyou','rest','monster']);
+const BRANDS=['paypal','microsoft','apple','google','amazon','facebook','instagram','whatsapp','netflix','binance','telegram','youtube','linkedin','twitter','dropbox','outlook','steam','coinbase','metamask','visa','mastercard'];
+const TERMS=[
+ [/log-?in|sign-?in|signon/i,'t_login'],
+ [/verif|confirm|validate|authenticate/i,'t_verify'],
+ [/passw(or)?d|credential|\botp\b|2fa/i,'t_cred'],
+ [/wallet|seed-?phrase|private-?key|crypto|airdrop/i,'t_money'],
+ [/urgent|suspend|unlock|account-?alert|limited|expire/i,'t_urgent'],
+ [/free-?gift|claim|prize|giveaway|winner|reward/i,'t_prize'],
+ [/invoice|payment|billing|refund|bank/i,'t_bill']
+];
+const NORM={0:'o',1:'l',3:'e',4:'a',5:'s',7:'t','@':'a'};
+
+function analyze(p){
+  const{url,host,original,assumed}=p;const F=[],seen=new Set();let score=0;
+  const add=(pts,lvl,id,args)=>{if(seen.has(id))return;seen.add(id);score+=pts;F.push({points:pts,level:lvl,id,args:args||[]})};
+  const labels=host.split('.'),ip=isIP(host),tld=labels[labels.length-1];
+  if(assumed)add(0,'info','assumed');
+  if(url.protocol==='http:')add(18,'warning','http');
+  if(ip)add(22,'danger','ip');
+  if(labels.some(l=>l.startsWith('xn--')))add(22,'danger','puny');
+  if(/@/.test(original.split('?')[0].split('#')[0].replace(/^https?:\/\//i,'').split('/')[0])||url.username||url.password)add(26,'danger','userinfo');
+  if((host.match(/-/g)||[]).length>=3)add(10,'warning','hyphens');
+  if(labels.length>=5)add(8,'warning','subs');
+  if(host.length>=45)add(8,'warning','longhost');
+  if(labels.some(l=>l.length>35))add(8,'warning','longlabel');
+  if(SHORT.has(host))add(16,'warning','short');
+  if(!ip&&BADTLD.has(tld))add(12,'warning','badtld',[tld]);
+  if(url.port&&!['80','443'].includes(url.port))add(8,'warning','port',[url.port]);
+  if(original.length>180)add(8,'warning','longurl');
+  if(!ip){
+    const two=['co','com','org','net','gov','edu','ac'].includes(labels[labels.length-2])&&labels.length>2;
+    const sld=labels[labels.length-(two?3:2)]||'';
+    const sub=labels.slice(0,labels.length-(two?3:2)).join('.');
+    const fixed=sld.replace(/[013457@]/g,c=>NORM[c]);
+    for(const b of BRANDS){
+      if(sld===b)continue;
+      if(fixed!==sld&&(fixed===b||lev(fixed,b)<=1)&&sld.length>3){add(30,'danger','brandleet',[sld,b]);break}
+      if(sld.length>=5&&lev(sld,b)===1){add(26,'danger','brandtypo',[sld,b]);break}
+      if(sld.includes(b)){add(18,'warning','brandin',[sld,b]);break}
+      if(sub.includes(b)){add(18,'warning','brandsub',[b]);break}
+    }
+    if(/\d{4,}/.test(sld))add(6,'warning','digits');
+  }
+  const text=decodeSafe(url.pathname+url.search).slice(0,3000)+' '+host;
+  for(const[re,id]of TERMS)if(re.test(text))add(7,'warning',id);
+  if(/\.(pdf|docx?|xlsx?|jpe?g|png|txt)\.(exe|scr|bat|js|vbs|jar|apk|msi|ps1|zip)$/i.test(url.pathname))add(30,'danger','dblext');
+  else if(/\.(exe|scr|bat|apk|msi|jar|vbs|ps1|dmg)$/i.test(url.pathname))add(14,'warning','exe');
+  const qp=[...url.searchParams.entries()];
+  if(qp.some(([k,v])=>/^(url|redirect|redir|next|return|goto|dest|target|continue|link)$/i.test(k)&&/^(https?:)?\/\//i.test(v)))add(16,'warning','redir');
+  else if(/https?:\/\//i.test(url.pathname+url.search.slice(1)))add(8,'warning','urlinurl');
+  if(qp.some(([,v])=>v.length>120&&/^[A-Za-z0-9+/=_-]+$/.test(v)))add(6,'info','b64');
+  if(/%[0-9a-f]{2}/i.test(url.pathname+url.search))add(3,'info','enc');
+  if(!F.length)F.push({points:0,level:'info',id:'none',args:[]});
+  score=Math.min(100,score);
+  const cat=score>=45?{k:'high',color:'var(--red)'}:score>=18?{k:'mid',color:'var(--amber)'}:{k:'low',color:'var(--accent)'};
+  return{url:original,host,score,cat,findings:F,time:new Date().toISOString().slice(0,19).replace('T',' '),
+    parts:[['p.proto',url.protocol.replace(':','')],['p.host',host],['p.port',url.port||null],['p.path',url.pathname||'/'],['p.query',url.search||'-'],['p.hash',url.hash||'-']],
+    params:qp.slice(0,12)};
+}
+function decodeSafe(s){try{return decodeURIComponent(s)}catch{return s}}
+
+const fT=f=>T('f.'+f.id+'.t',...f.args),fD=f=>T('f.'+f.id+'.d',...f.args);
+let last=null;
+function render(r){
+  last=r;
+  $('#rt').textContent=T('cat.'+r.cat.k+'.t');$('#rs').textContent=T('cat.'+r.cat.k+'.s');$('#sc').textContent=r.score;
+  $('#ring').style.setProperty('--s',r.score*3.6+'deg');$('#ring').style.setProperty('--c',r.cat.color);
+  $('#cnt').textContent='('+r.findings.length+')';
+  const fl=$('#finds');fl.replaceChildren();
+  for(const f of r.findings){const row=el('div','find '+f.level);row.append(el('span','dot'));const c=el('div');c.append(el('b','',fT(f)),el('span','',fD(f)));row.append(c);fl.append(row)}
+  const pl=$('#parts');pl.replaceChildren();
+  for(const[k,v]of r.parts){pl.append(el('dt','',T(k)),el('dd','',v===null?T('p.default'):v))}
+  const ql=$('#qs');ql.replaceChildren();
+  $('#qh').classList.toggle('hidden',!r.params.length);
+  for(const[k,v]of r.params)ql.append(el('dt','',k),el('dd','',v.length>80?v.slice(0,80)+'...':v));
+  $('#disc').textContent=T('m.disc');
+  $('#bres').classList.add('hidden');$('#res').classList.remove('hidden');
+  $('#res').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function reportText(r){return[T('r.title'),T('r.date')+': '+r.time,T('r.url')+': '+r.url,T('r.host')+': '+r.host,T('r.score')+': '+r.score+'/100',T('r.cat')+': '+T('cat.'+r.cat.k+'.t'),'',T('r.finds')+':',...r.findings.map((f,i)=>(i+1)+'. '+fT(f)+'\n   '+fD(f)),'',T('r.warn'),T('r.by')].join('\n')}
+function renderHist(){
+  const h=store.get('4t-hist',[]),ul=$('#hist');ul.replaceChildren();
+  $('#noHist').classList.toggle('hidden',h.length>0);$('#clrHist').classList.toggle('hidden',!h.length);
+  for(const i of h){const li=el('li');li.tabIndex=0;li.title=T('m.rescan');
+    const b=el('span','badge b-'+i.k,i.score+' · '+T('cat.'+i.k+'.t'));li.append(el('span','',i.url),b);
+    const go=()=>{setTab(false);$('#url').value=i.url;$('#form').requestSubmit();$('#scan').scrollIntoView({behavior:'smooth'})};
+    li.onclick=go;li.onkeydown=e=>{if(e.key==='Enter')go()};ul.append(li)}
+}
+function pushHist(r){const h=store.get('4t-hist',[]).filter(x=>x.url!==r.url);h.unshift({url:r.url.slice(0,200),score:r.score,k:r.cat.k});store.set('4t-hist',h.slice(0,10));renderHist()}
+$('#clrHist').onclick=()=>{store.set('4t-hist',[]);renderHist();toast(T('m.cleared'))};
+let bulk=false;
+function setTab(b){bulk=b;$('#tabOne').setAttribute('aria-selected',!b);$('#tabBulk').setAttribute('aria-selected',b);$('#paneOne').classList.toggle('hidden',b);$('#paneBulk').classList.toggle('hidden',!b);clearErr()}
+$('#tabOne').onclick=()=>setTab(false);$('#tabBulk').onclick=()=>setTab(true);
+function showErr(m){const e=$('#err');e.textContent=m;e.classList.remove('hidden')}
+function clearErr(){$('#err').classList.add('hidden')}
+$('#form').addEventListener('submit',e=>{
+  e.preventDefault();clearErr();
+  if(bulk){
+    const lines=$('#bulk').value.split('\n').map(s=>s.trim()).filter(Boolean);
+    if(!lines.length)return showErr(T('e.none'));
+    if(lines.length>20)return showErr(T('e.max'));
+    const rows=lines.map(l=>{try{return{ok:true,r:analyze(parseInput(l))}}catch(x){return{ok:false,l,m:x.message}}});
+    const tb=$('#btb');tb.replaceChildren();
+    for(const x of rows){const tr=el('tr');
+      if(x.ok){const b=el('span','badge b-'+x.r.cat.k,T('cat.'+x.r.cat.k+'.t'));const td=el('td');td.append(b);tr.append(td,el('td','',x.r.score+'/100'),el('td','',x.r.findings.filter(f=>f.points>0).length),el('td','u',x.r.url))}
+      else{tr.append(el('td','',T('m.invalid')),el('td','','-'),el('td','','-'),el('td','u',x.l+' ('+x.m+')'))}
+      tb.append(tr)}
+    window._bulk=rows;$('#bcnt').textContent='('+rows.length+')';
+    $('#res').classList.add('hidden');$('#bres').classList.remove('hidden');$('#bres').scrollIntoView({behavior:'smooth'});
+    return;
+  }
+  let p;try{p=parseInput($('#url').value)}catch(x){showErr(x.message);$('#url').focus();return}
+  const b=$('#go');b.disabled=true;b.innerHTML='';b.append(T('m.analyzing'),el('span','sp'));
+  setTimeout(()=>{try{const r=analyze(p);render(r);pushHist(r)}catch{showErr(T('e.fail'))}finally{b.disabled=false;b.textContent=T('m.go')}},300);
+});
+$('#url').addEventListener('input',clearErr);
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{setTab(false);$('#url').value=b.dataset.s;clearErr();$('#url').focus()});
+$('#pasteBtn').onclick=async()=>{try{$('#url').value=await navigator.clipboard.readText();clearErr();toast(T('m.pasted'))}catch{toast(T('m.pastefail'))}$('#url').focus()};
+$('#cpBtn').onclick=()=>last&&copy(reportText(last));
+$('#txtBtn').onclick=()=>last&&download('4t-link-report.txt',reportText(last),'text/plain');
+$('#jsonBtn').onclick=()=>last&&download('4t-link-report.json',JSON.stringify({url:last.url,host:last.host,score:last.score,category:T('cat.'+last.cat.k+'.t'),findings:last.findings.map(f=>({points:f.points,level:f.level,id:f.id,title:fT(f),detail:fD(f)})),time:last.time},null,2),'application/json');
+$('#newBtn').onclick=()=>{$('#url').value='';$('#res').classList.add('hidden');last=null;scrollTo({top:0,behavior:'smooth'});$('#url').focus()};
+$('#csvBtn').onclick=()=>{const q=s=>'"'+String(s).replace(/"/g,'""').replace(/^[=+\-@]/,"'$&")+'"';
+  download('4t-link-bulk.csv',['url,score,category,indicators',...(window._bulk||[]).map(x=>x.ok?[q(x.r.url),x.r.score,q(T('cat.'+x.r.cat.k+'.t')),x.r.findings.filter(f=>f.points>0).length].join(','):[q(x.l),'',q('invalid'),''].join(','))].join('\n'),'text/csv')};
+renderHist();
+</script>
+</body>
+</html>
